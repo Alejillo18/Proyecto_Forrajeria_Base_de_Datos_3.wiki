@@ -1,4 +1,4 @@
 ## Usamos la herramienta grafica de dbdiagram.io
 [dbdiagram home page](https://dbdiagram.io/home)
 
-<img width="max" height="max" alt="Forrajeria" src="https://github.com/user-attachments/assets/afa59f11-13ce-439d-8f51-6c21e647400b" />
+<img width="max" height="max" alt="Forrajeria" src="https://github.com/user-attachments/assets/ad5fdaea-abcb-4086-b8a3-1ec3ee992445" />
