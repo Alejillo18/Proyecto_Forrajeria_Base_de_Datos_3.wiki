@@ -5,7 +5,7 @@
 ### Especificación (ERS)
 * [[Reglas de negocio]]
 * [[Requisitos funcionales]]
-* [[Casos de Uso]] (Si pensás agregarlos)
+* [[Casos de Uso]]
 
 ### Detalles Técnicos
 * [[Stack_Tecnologico]]
