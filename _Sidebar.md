@@ -3,6 +3,7 @@
 * [[Glosario]] (Para términos coloquiales o del dominio)
 
 ### Especificación (ERS)
+* [[Actores]]
 * [[Reglas de negocio]]
 * [[Requisitos funcionales]]
 * [[Casos de Uso]]
