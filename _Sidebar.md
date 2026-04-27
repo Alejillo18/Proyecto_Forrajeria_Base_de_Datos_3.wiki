@@ -1,6 +1,6 @@
 ### Información General
-* [[Home]] (Resumen ejecutivo y objetivos)
-* [[Glosario]] (Para términos coloquiales o del dominio)
+* [[Home]]
+* [[Glosario]]
 
 ### Especificación (ERS)
 * [[Actores]]
