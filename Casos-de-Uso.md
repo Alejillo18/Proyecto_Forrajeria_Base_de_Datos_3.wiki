@@ -1,4 +1,9 @@
 # Casos de uso:
+## Indice:
+* [Épica 1: Gestión de inventario y catalogo (HU-01 / HU-05)](#gestión-de-inventario-y-catálogo)
+* [Épica 2: Gestión de Ventas en Mostrador (HU-06)](#gestión-de-ventas-en-mostrador)
+
+***
 
 ## Gestión de Inventario y Catálogo
 
@@ -65,6 +70,8 @@
 * Debe registrarse cada ajuste
 * No se debe permitir dejar productos en stock_minimo o menos luego del ajuste si es de algun motivo de salida para un empleado o regalo
 
+***
 
+## Gestión de ventas en mostrador
 
 
