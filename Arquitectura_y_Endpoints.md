@@ -16,18 +16,19 @@ Todos los endpoints listados a continuación (a excepción de la autenticación 
 | **GET** | `/activo` | Verifica si el usuario actual tiene un turno abierto en MongoDB. | Todos |
 
 ### 3. Módulo de Inventario (`/api/productos`)
-| Método | Endpoint | Descripción | Roles Autorizados |
-| :--- | :--- | :--- | :--- |
-| **GET** | `/` | Retorna el catálogo completo desde PostgreSQL mediante Prisma (búsqueda insensitive por nombre/SKU). | Todos |
-| **POST** | `/` | Registra un nuevo producto con su stock y unidad de medida en PostgreSQL (HU-03). | Administrador |
-| **PUT** | `/:id` | Modifica los datos de un producto a través de Prisma (HU-06). | Administrador |
-| **POST** | `/reabastecer` | Incrementa stock por compra con conversión de bolsas a kilos (HU-05). | Administrador |
-| **POST** | `/ajuste` | Registra una salida/entrada no comercial con motivo en la base de datos (HU-07). | Administrador |
+| Método | Endpoint | Descripción | Cache / Persistencia | Roles Autorizados |
+| :--- | :--- | :--- | :--- | :--- |
+| **GET** | `/` | Retorna el catálogo completo con soporte de búsqueda insensitive por nombre/SKU. | **Redis** (Fallback a MongoDB) | Todos |
+| **GET** | `/:id` | Busca un producto por su ID único. | MongoDB Directo | Todos |
+| **POST** | `/` | Registra un nuevo producto estructurando stock en bolsas y granel (HU-03). | Invalida caché de productos en Redis | Administrador |
+| **PUT** | `/:id` | Modifica los datos de un producto (HU-06). | Invalida caché de productos en Redis | Administrador |
+| **DELETE** | `/:id` | Baja lógica cambiando bandera (`activo = false`). | Invalida caché de productos en Redis | Administrador |
+| **POST** | `/reabastecer/:id` | Incrementa stock por compra convirtiendo bolsas a kilos (HU-05). | Invalida caché de productos en Redis | Administrador |
 
 ### 4. Módulo de Ventas y Envíos (`/api/ventas`)
 | Método | Endpoint | Descripción | Roles Autorizados |
 | :--- | :--- | :--- | :--- |
-| **POST** | `/` | Procesa una venta bajo transacción ACID (`$transaction`), valida stock en Prisma, asienta cabecera/detalle e impacta el remanente. | Vendedor, Distribuidor |
+| **POST** | `/` | Procesa una venta: valida y descuenta stock específico en MongoDB, asienta cabecera/detalle en PostgreSQL mediante transacción relacional. | Administrador, Vendedor_Mostrador, Distribuidor |
 | **GET** | `/pendientes-comision`| Lista ventas no liquidadas de los distribuidores (HU-11). | Administrador |
 | **PATCH** | `/:id/liquidar` | Marca la comisión de una venta como liquidada en PostgreSQL. | Administrador |
 | **PATCH** | `/envios/:id/estado`| Actualiza el estado de la logística (Pendiente/En Viaje/etc).| Administrador, Distribuidor |
@@ -50,3 +51,8 @@ Todos los endpoints listados a continuación (a excepción de la autenticación 
 | **POST** | `/` | Registra un nuevo proveedor asignando CUIT (HU-14).| Invalida caché de proveedores en Redis | Administrador |
 | **PUT** | `/:id` | Actualiza datos de un proveedor por su UUID. | Invalida caché de proveedores en Redis | Administrador |
 | **DELETE** | `/:id` | Baja lógica cambiando bandera (`activo = false`). | Invalida caché de proveedores en Redis | Administrador |
+
+### 7. Módulo de Reportes (`/api/reportes`)
+| Método | Endpoint | Descripción | Cache / Persistencia | Roles Autorizados |
+| :--- | :--- | :--- | :--- | :--- |
+| **GET** | `/dashboard` | Retorna métricas de facturación, métodos de pago, ranking de vendedores y alertas de stock crítico. | Consolidado híbrido (PostgreSQL + MongoDB) | Administrador |
