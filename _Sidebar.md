@@ -7,6 +7,7 @@
 * [[Reglas de negocio]]
 * [[Requisitos funcionales]]
 * [[Casos de Uso]]
+* [[Requisitos no funcionales]]
 
 ### Detalles Técnicos
 * [[Stack_Tecnologico]]
